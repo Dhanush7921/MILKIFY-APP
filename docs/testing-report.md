@@ -13,7 +13,9 @@ Two categories are kept strictly separate. **No physical bench test has been run
 | Backend broker/API: auth, roles, namespace isolation, expiry, BLE-only ops, rate limit, revocation kick | `npm test -w @milkify/backend` | 7 / 7 pass |
 | Firmware core on host (g++ -Werror, simulated 1 ms clock): shared vectors, auto-OFF ±1 ms at 4 s, duplicate / expired / future / unsynced commands, exclusivity, STOP and STOP ALL, E-stop and abnormal-reset latching, confirm timeout, stepper 32 000 pulses @ 3 200 Hz, 26 667 pulses for 10 g, DC relay, stuck-output fault, measured stop, temperature interlock | `npm run test:firmware-host` | 118 / 118 pass |
 | Typecheck (all workspaces), ESLint | `npm run typecheck && npm run lint` | clean |
-| ESP32 firmware compile (PlatformIO, CI) | `pio run -d firmware/esp32` | builds (see CI run) |
+| ESP32 firmware compile (PlatformIO, CI) | `pio run -d firmware/esp32` | builds: RAM 19.6 % (64 208 B), flash 61.6 % (1 211 917 B) |
+| Android release APK (CI, Gradle + apksigner) | `ci.yml` → android | builds; signature verified (APK v2 + v3 schemes) |
+| Live deployment smoke test (`smoke.yml`, GitHub Actions → https://milkify.onrender.com) | on every push + daily | `/api/health` db=true; site, PWA manifest and service worker served; `/api/me` without token → 401; HSTS + CSP present; MQTT over WSS with an invalid token refused (“Bad username or password”); TLS chain ends at GTS Root R4, which is in the firmware CA bundle |
 | Web build + PWA service worker | `npm run build` | builds |
 | Responsive render check (Playwright, 390 / 820 / 1440 px, all five tabs) | manual script | renders with no console errors |
 
