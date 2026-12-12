@@ -1,0 +1,610 @@
+{
+ "description": "Shared calibration test vectors. Verified by calibration/test (TypeScript) and tests/firmware-host (C++ firmware library).",
+ "vectors": [
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    10,
+    10
+   ],
+   "expect": 1,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    1,
+    10
+   ],
+   "expect": 10,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    20,
+    10
+   ],
+   "expect": 2,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    2,
+    10
+   ],
+   "expect": 20,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    40,
+    10
+   ],
+   "expect": 4,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    4,
+    10
+   ],
+   "expect": 40,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    50,
+    10
+   ],
+   "expect": 5,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    5,
+    10
+   ],
+   "expect": 50,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    100,
+    10
+   ],
+   "expect": 10,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    10,
+    10
+   ],
+   "expect": 100,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    150,
+    10
+   ],
+   "expect": 15,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    15,
+    10
+   ],
+   "expect": 150,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    200,
+    10
+   ],
+   "expect": 20,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    20,
+    10
+   ],
+   "expect": 200,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    300,
+    10
+   ],
+   "expect": 30,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    30,
+    10
+   ],
+   "expect": 300,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    4,
+    10
+   ],
+   "expect": 40,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    2.5,
+    8.4
+   ],
+   "expect": 21.0,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    100,
+    7.5
+   ],
+   "expect": 13.333333333333334,
+   "tol": 1e-09
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    100,
+    0
+   ],
+   "error": "ZERO_DIVISOR"
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    -5,
+    10
+   ],
+   "error": "NEGATIVE"
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    0,
+    10
+   ],
+   "error": "NOT_POSITIVE"
+  },
+  {
+   "fn": "waterTimeFromVolume",
+   "args": [
+    1000,
+    1
+   ],
+   "error": "UNSAFE_DURATION"
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    "NaN",
+    10
+   ],
+   "error": "NOT_FINITE"
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    121,
+    10
+   ],
+   "error": "OUT_OF_RANGE"
+  },
+  {
+   "fn": "waterVolumeFromTime",
+   "args": [
+    5,
+    -10
+   ],
+   "error": "NEGATIVE"
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    1,
+    1.2
+   ],
+   "expect": 1.2,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    2,
+    1.2
+   ],
+   "expect": 2.4,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    4,
+    1.2
+   ],
+   "expect": 4.8,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    5,
+    1.2
+   ],
+   "expect": 6.0,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    10,
+    1.2
+   ],
+   "expect": 12.0,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    20,
+    1.2
+   ],
+   "expect": 24.0,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    25,
+    1.2
+   ],
+   "expect": 30.0,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderRotationsFromMass",
+   "args": [
+    10,
+    1.2
+   ],
+   "expect": 8.333333333333334,
+   "tol": 1e-09
+  },
+  {
+   "fn": "powderRotationsFromMass",
+   "args": [
+    18,
+    0.8
+   ],
+   "expect": 22.5,
+   "tol": 1e-09
+  },
+  {
+   "fn": "motorTimeFromRotations",
+   "args": [
+    22.5,
+    60
+   ],
+   "expect": 22.5,
+   "tol": 1e-09
+  },
+  {
+   "fn": "motorTimeFromRotations",
+   "args": [
+    10,
+    30
+   ],
+   "expect": 20,
+   "tol": 1e-09
+  },
+  {
+   "fn": "motorTimeFromRotations",
+   "args": [
+    10,
+    0
+   ],
+   "error": "ZERO_DIVISOR"
+  },
+  {
+   "fn": "motorTimeFromRotations",
+   "args": [
+    200,
+    10
+   ],
+   "error": "UNSAFE_DURATION"
+  },
+  {
+   "fn": "powderRotationsFromMass",
+   "args": [
+    10,
+    0
+   ],
+   "error": "ZERO_DIVISOR"
+  },
+  {
+   "fn": "powderMassFromRotations",
+   "args": [
+    "Infinity",
+    1.2
+   ],
+   "error": "NOT_FINITE"
+  },
+  {
+   "fn": "powderRotationsFromMass",
+   "args": [
+    150,
+    0.5
+   ],
+   "error": "OUT_OF_RANGE"
+  },
+  {
+   "fn": "motorRotationsFromTime",
+   "args": [
+    30,
+    60
+   ],
+   "expect": 30,
+   "tol": 1e-09
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    10,
+    60,
+    200,
+    16,
+    1
+   ],
+   "expect": 32000,
+   "tol": 0
+  },
+  {
+   "fn": "stepperActualRotations",
+   "args": [
+    10,
+    60,
+    200,
+    16,
+    1
+   ],
+   "expect": 10,
+   "tol": 1e-12
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    8.333333333333334,
+    60,
+    200,
+    16,
+    1
+   ],
+   "expect": 26667,
+   "tol": 0
+  },
+  {
+   "fn": "stepperActualRotations",
+   "args": [
+    8.333333333333334,
+    60,
+    200,
+    16,
+    1
+   ],
+   "expect": 8.3334375,
+   "tol": 1e-12
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    1.0001,
+    60,
+    200,
+    1,
+    1
+   ],
+   "expect": 200,
+   "tol": 0
+  },
+  {
+   "fn": "stepperActualRotations",
+   "args": [
+    1.0001,
+    60,
+    200,
+    1,
+    1
+   ],
+   "expect": 1,
+   "tol": 1e-12
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    2.5,
+    30,
+    200,
+    8,
+    3.0
+   ],
+   "expect": 12000,
+   "tol": 0
+  },
+  {
+   "fn": "stepperActualRotations",
+   "args": [
+    2.5,
+    30,
+    200,
+    8,
+    3.0
+   ],
+   "expect": 2.5,
+   "tol": 1e-12
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    10,
+    60,
+    200,
+    0,
+    1
+   ],
+   "error": "OUT_OF_RANGE"
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    10,
+    60,
+    200.5,
+    16,
+    1
+   ],
+   "error": "NOT_INTEGER"
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    10,
+    300,
+    200,
+    256,
+    1
+   ],
+   "error": "OUT_OF_RANGE"
+  },
+  {
+   "fn": "stepperPulses",
+   "args": [
+    0.001,
+    60,
+    200,
+    1,
+    1
+   ],
+   "error": "OUT_OF_RANGE"
+  },
+  {
+   "fn": "flowFromTrial",
+   "args": [
+    41.2,
+    4
+   ],
+   "expect": 10.3,
+   "tol": 1e-12
+  },
+  {
+   "fn": "gramsPerRevFromTrial",
+   "args": [
+    12.6,
+    10
+   ],
+   "expect": 1.26,
+   "tol": 1e-12
+  },
+  {
+   "fn": "rpmFromTrial",
+   "args": [
+    30,
+    30
+   ],
+   "expect": 60,
+   "tol": 1e-09
+  },
+  {
+   "fn": "flowFromTrial",
+   "args": [
+    40,
+    0
+   ],
+   "error": "ZERO_DIVISOR"
+  },
+  {
+   "fn": "correctTemperature",
+   "args": [
+    24.5,
+    -0.3
+   ],
+   "expect": 24.2,
+   "tol": 1e-12
+  },
+  {
+   "fn": "correctTemperature",
+   "args": [
+    24.5,
+    11
+   ],
+   "error": "OUT_OF_RANGE"
+  },
+  {
+   "fn": "loadCellFactor",
+   "args": [
+    1100000,
+    100000,
+    1000
+   ],
+   "expect": 1000,
+   "tol": 1e-09
+  },
+  {
+   "fn": "loadCellMass",
+   "args": [
+    350000,
+    100000,
+    1000
+   ],
+   "expect": 250,
+   "tol": 1e-09
+  },
+  {
+   "fn": "loadCellMass",
+   "args": [
+    350000,
+    100000,
+    0
+   ],
+   "error": "ZERO_DIVISOR"
+  },
+  {
+   "fn": "loadCellFactor",
+   "args": [
+    100000,
+    100000,
+    500
+   ],
+   "error": "ZERO_DIVISOR"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ['v*', 'V*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Typecheck, lint, unit/API tests, web build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run build:packages
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:firmware-host
+      - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+
+  firmware:
+    name: ESP32 firmware build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/esp32/platformio.ini') }}
+      - run: pip install platformio==6.1.18
+      - run: pio run -d firmware/esp32
+      - name: Merge flashable image
+        run: |
+          B=firmware/esp32/.pio/build/esp32dev
+          PY=~/.platformio/penv/bin/python
+          ESPTOOL=$(ls -d ~/.platformio/packages/tool-esptoolpy)/esptool.py
+          BOOT_APP0=$(ls ~/.platformio/packages/framework-arduinoespressif32/tools/partitions/boot_app0.bin)
+          mkdir -p out
+          $PY $ESPTOOL --chip esp32 merge_bin -o out/milkify-esp32-v0.1-factory.bin --flash_mode dio --flash_size 4MB \
+            0x1000 $B/bootloader.bin 0x8000 $B/partitions.bin 0xe000 $BOOT_APP0 0x10000 $B/firmware.bin
+          cp $B/firmware.bin out/milkify-esp32-v0.1-app.bin
+          sha256sum out/*.bin > out/SHA256SUMS.txt
+          cat out/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: firmware, path: out/ }

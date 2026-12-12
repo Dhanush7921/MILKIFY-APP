@@ -1,0 +1,1 @@
+{ "name": "milkify_core", "version": "0.1.0", "description": "Hardware-independent MILKIFY calibration engine and job state machine (host-testable).", "frameworks": "*", "platforms": "*" }
