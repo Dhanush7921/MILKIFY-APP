@@ -26,7 +26,7 @@ async function connectPool(): Promise<pg.Pool> {
   const urls = env('DATABASE_URLS').split('|').map((s) => s.trim()).filter(Boolean);
   let last: unknown;
   for (const u of urls) {
-    const pool = new pg.Pool({ connectionString: u, max: 5, idleTimeoutMillis: 30_000, ssl: { rejectUnauthorized: false } });
+    const pool = new pg.Pool({ connectionString: u, max: 5, idleTimeoutMillis: 30_000, connectionTimeoutMillis: 10_000, ssl: { rejectUnauthorized: false } });
     try {
       await pool.query('select 1');
       console.log('[db] connected via', new URL(u).host);

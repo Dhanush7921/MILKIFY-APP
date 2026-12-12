@@ -1,0 +1,50 @@
+name: Live smoke test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://milkify.onrender.com
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Wait for the deployed commit to be healthy
+        run: |
+          # Render redeploys on push; give it up to 12 minutes (free instances also cold-start).
+          for i in $(seq 1 48); do
+            body=$(curl -fsS --max-time 60 "$SITE/api/health" || true)
+            echo "$body"
+            if echo "$body" | grep -q '"db":true'; then exit 0; fi
+            sleep 15
+          done
+          echo "::error::health check did not report db=true"; exit 1
+      - name: HTTP checks
+        run: |
+          set -e
+          curl -fsS "$SITE/" | grep -q "MILKIFY" && echo "index.html served"
+          curl -fsS "$SITE/manifest.webmanifest" | grep -q '"name"' && echo "PWA manifest served"
+          curl -fsS -o /dev/null "$SITE/sw.js" && echo "service worker served"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE/api/me"); echo "/api/me without token -> $code"; [ "$code" = 401 ]
+          curl -sSI "$SITE/" | grep -i -E "strict-transport-security|content-security-policy" | cut -c1-120
+      - name: TLS chain (for firmware CA bundle)
+        run: echo | openssl s_client -connect milkify.onrender.com:443 -servername milkify.onrender.com -showcerts 2>/dev/null | grep -E "^ *[0-9] s:|i:" | head -8
+      - name: MQTT over WSS rejects bad credentials
+        run: |
+          npm i --no-save mqtt@5 >/dev/null 2>&1
+          node -e "
+            const mqtt=require('mqtt');
+            const c=mqtt.connect(process.env.SITE.replace('https','wss')+'/mqtt',{clientId:'app-smoke'+Date.now(),username:'jwt',password:'invalid',reconnectPeriod:0,connectTimeout:30000});
+            c.on('connect',()=>{console.error('UNEXPECTED: connected with invalid token');process.exit(1)});
+            c.on('error',e=>{console.log('rejected as expected:',e.message);process.exit(0)});
+            c.on('close',()=>{console.log('closed (rejected)');process.exit(0)});
+            setTimeout(()=>{console.error('timeout');process.exit(1)},40000);"
