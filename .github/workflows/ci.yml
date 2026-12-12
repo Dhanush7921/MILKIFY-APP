@@ -5,6 +5,8 @@ on:
     tags: ['v*', 'V*']
   pull_request:
   workflow_dispatch:
+  release:
+    types: [published]
 
 permissions:
   contents: read
@@ -105,7 +107,7 @@ jobs:
 
   release:
     name: GitHub release
-    if: startsWith(github.ref, 'refs/tags/')
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
     needs: [checks, firmware, android]
     runs-on: ubuntu-latest
     permissions:
@@ -122,5 +124,12 @@ jobs:
       - name: Create release
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          gh release create "$GITHUB_REF_NAME" dist-release/*.apk dist-release/*.bin dist-release/SHA256SUMS-all.txt dist-release/milkify-v0.1-docs.zip \
-            --title "MILKIFY $GITHUB_REF_NAME (engineering release, not for infant use)" --notes-file docs/release-notes.md
+          TAG="${{ github.event.release.tag_name || github.ref_name }}"
+          FILES="dist-release/*.apk dist-release/*.bin dist-release/SHA256SUMS-all.txt dist-release/milkify-v0.1-docs.zip"
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$TAG" $FILES --clobber -R "$GITHUB_REPOSITORY"
+            gh release edit "$TAG" --notes-file docs/release-notes.md -R "$GITHUB_REPOSITORY"
+          else
+            gh release create "$TAG" $FILES -R "$GITHUB_REPOSITORY" \
+              --title "MILKIFY $TAG (engineering release, not for infant use)" --notes-file docs/release-notes.md
+          fi
