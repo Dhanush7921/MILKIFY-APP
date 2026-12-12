@@ -105,6 +105,28 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: android, path: out/ }
 
+  apk-download:
+    name: Publish APK to download branch
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: android, path: apk }
+      - name: Force-push APK to the apk-download branch
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          cd apk
+          printf 'MILKIFY Android APK built by CI from %s (%s).\nEngineering build. NOT FOR INFANT USE.\n' "$GITHUB_SHA" "$(date -u +%FT%TZ)" > README.txt
+          git init -q -b apk-download
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "APK from $GITHUB_SHA"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" apk-download
+
   release:
     name: GitHub release
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'release'
