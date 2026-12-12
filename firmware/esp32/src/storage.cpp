@@ -25,8 +25,7 @@ bool storage::loadCalibration(mk::Calibration& c) {
 }
 
 bool storage::saveCalibration(const mk::Calibration& c) {
-  CalBlob b;
-  memset(&b, 0, sizeof(b));
+  CalBlob b{};
   b.magic = 0x4D4B;
   b.size = sizeof(mk::Calibration);
   b.cal = c;

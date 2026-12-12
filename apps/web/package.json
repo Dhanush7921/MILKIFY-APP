@@ -15,6 +15,8 @@
     "@capacitor-community/bluetooth-le": "^8.4.0",
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@milkify/calibration": "0.1.0",
     "@milkify/connectivity": "0.1.0",
     "@milkify/modules": "0.1.0",
